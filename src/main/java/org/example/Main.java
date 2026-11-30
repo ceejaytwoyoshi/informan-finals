@@ -1,17 +1,41 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import com.mysql.cj.protocol.Resultset;
+import db.DBConnection;
+import dao.itemDAO;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+import javax.xml.transform.Result;
+import java.sql.*;
+import java.util.*;
+
+
+public class Main {
+
+
+    static void main(String[] args) throws SQLException {
+        try (Connection conn = DBConnection.getConnection()) {
+            System.out.println("Database Successfully Connected.");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
+
+        int menuChoice;
+        do {
+            System.out.println(
+                    "1. Item Menu\n" +
+                    "0. Exit");
+            Scanner sc = new Scanner(System.in);
+            String menuInput = sc.nextLine().trim();
+            try {
+                menuChoice = Integer.parseInt(menuInput);
+            } catch (NumberFormatException e){
+                menuChoice = -1;
+            }
+            switch (menuChoice){
+                case 1 -> itemDAO.listAllInventory();
+                case 0 -> System.out.println("Exiting...");
+                default -> System.out.println("Invalid input.");
+            }
+        } while (menuChoice != 0);
     }
 }
