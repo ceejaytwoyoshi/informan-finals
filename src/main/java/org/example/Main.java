@@ -1,10 +1,8 @@
 package org.example;
 
-import com.mysql.cj.protocol.Resultset;
 import db.DBConnection;
 import ui.*;
 
-import javax.xml.transform.Result;
 import java.sql.*;
 import java.util.*;
 
@@ -38,6 +36,7 @@ public class Main {
             }
             switch (menuChoice){
                 case 1 -> itemUI.showMenu(sc);
+                case 2 -> categoryUI.showMenu(sc);
                 case 0 -> System.out.println("Exiting...");
                 default -> System.out.println("Invalid input.");
             }
