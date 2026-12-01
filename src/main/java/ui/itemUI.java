@@ -12,11 +12,12 @@ public class itemUI {
         do {
             System.out.println("=".repeat(95));
             System.out.println("Item Table Options");
-            System.out.println("1. Read Items\n" +
-                    "2. Add Item\n" +
-                    "3. Update Item\n" +
-                    "4. Deactivate Item\n" +
-                    "0. Exit Menu");
+            System.out.println("""
+                    1. Read Items
+                    2. Add Item
+                    3. Update Item
+                    4. Deactivate Item
+                    0. Exit Menu""");
             System.out.println("=".repeat(95));
 
             String menuInput = sc.nextLine().trim();

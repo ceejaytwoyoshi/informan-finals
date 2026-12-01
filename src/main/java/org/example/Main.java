@@ -21,12 +21,13 @@ public class Main {
         do {
             System.out.println("=".repeat(95));
             System.out.println(
-                            "1. Show Item Table Menu\n" +
-                            "2. Show Category Table Menu\n" +
-                            "3. Show Supplier Table Menu\n" +
-                            "4. Show Stock Table Menu\n" +
-                            "5. Inventory Reports\n" +
-                            "0. Exit");
+                            """
+                            1. Show Item Table Menu
+                            2. Show Category Table Menu
+                            3. Show Supplier Table Menu
+                            4. Show Stock Table Menu
+                            5. Inventory Reports
+                            0. Exit""");
             System.out.println("=".repeat(95));
             Scanner sc = new Scanner(System.in);
             String menuInput = sc.nextLine().trim();
