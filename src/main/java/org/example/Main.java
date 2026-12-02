@@ -37,6 +37,7 @@ public class Main {
                 case 1 -> itemUI.showMenu(sc);
                 case 2 -> categoryUI.showMenu(sc);
                 case 3 -> supplierUI.showMenu(sc);
+                case 4 -> reportUI.show(sc);
                 case 0 -> System.out.println("Exiting...");
                 default -> System.out.println("Invalid input.");
             }
