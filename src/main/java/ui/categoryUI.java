@@ -28,7 +28,8 @@ public class categoryUI {
 
             switch (menuChoice){
                 case 1 -> categoryDAO.listAll();
-                case 2 -> categoryDAO.add(sc);
+                case 2 -> categoryDAO.create(sc);
+                case 3 -> categoryDAO.update(sc);
                 case 4 -> categoryDAO.delete(sc);
             }
         } while (menuChoice != 0);

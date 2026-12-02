@@ -6,6 +6,13 @@ import java.sql.*;
 import java.util.Scanner;
 
 public class itemDAO {
+    // Ask Helper
+    private static String ask(Scanner sc, String label, String current) {
+        System.out.printf("%s [%s]: ", label, current);
+        String input = sc.nextLine().trim();
+        return input.isEmpty() ? current : input;
+    }
+
     // Create
     public static void create(Scanner sc) throws SQLException {
 
@@ -23,7 +30,8 @@ public class itemDAO {
         System.out.print("Reorder Level: ");
         int i_reorderLevel = Integer.parseInt(sc.nextLine().trim());
 
-        System.out.println("Save this Item?\nType Y for YES, or N for NO.");
+        System.out.println("Save this Item?\n" +
+                "Type Y for YES, or N for NO.");
         if (!sc.nextLine().trim().equalsIgnoreCase("Y")) {
             System.out.println("Cancelled.");
             return;
@@ -104,16 +112,17 @@ public class itemDAO {
         ORDER BY item.item_id
         """;
 
+        String printFormat = "%-5s %-9s %-26s %-10s %-9s %-8s %-20s%n";
 
         System.out.println("=".repeat(95));
-        System.out.printf("%-5s %-9s %-26s %-10s %-9s %-8s %-20s%n",
+        System.out.printf(printFormat,
                 "ID", "Code", "Item Name", "Type", "Unit", "Active", "Category");
         System.out.println("-".repeat(95));
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sqlQuery);
              ResultSet rs = ps.executeQuery()){
             while (rs.next()){
-                System.out.printf("%-5d %-9s %-26s %-10s %-9s %-8s %-20s%n",
+                System.out.printf(printFormat,
                         rs.getInt("item_id"),
                         rs.getString("item_code"),
                         rs.getString("item_name"),
@@ -222,14 +231,9 @@ public class itemDAO {
     }
 
     // Update
-    private static String ask(Scanner sc, String label, String current) {
-        System.out.printf("%s [%s]: ", label, current);
-        String input = sc.nextLine().trim();
-        return input.isEmpty() ? current : input;
-    }
 
     public static void update(Scanner sc) throws SQLException {
-        System.out.println("Please enter item code to update: ");
+        System.out.println("Enter item code to update: ");
         String code = sc.nextLine().trim();
 
         String selectQuery = """
@@ -304,6 +308,12 @@ public class itemDAO {
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            System.out.print("Deactivate Item? (Y/N): ");
+            if (!sc.nextLine().trim().equalsIgnoreCase("Y")) {
+                System.out.println("Deletion Cancelled.");
+                return;
+            }
 
             ps.setString(1, code);
             int rows = ps.executeUpdate();

@@ -20,11 +20,10 @@ public class Main {
             System.out.println("=".repeat(95));
             System.out.println(
                             """
-                            1. Show Item Table Menu
-                            2. Show Category Table Menu
-                            3. Show Supplier Table Menu
-                            4. Show Stock Table Menu
-                            5. Inventory Reports
+                            1. Manage Inventory Items
+                            2. Manage Categories
+                            3. Manage Suppliers
+                            4. Inventory Reports
                             0. Exit""");
             System.out.println("=".repeat(95));
             Scanner sc = new Scanner(System.in);
@@ -37,6 +36,7 @@ public class Main {
             switch (menuChoice){
                 case 1 -> itemUI.showMenu(sc);
                 case 2 -> categoryUI.showMenu(sc);
+                case 3 -> supplierUI.showMenu(sc);
                 case 0 -> System.out.println("Exiting...");
                 default -> System.out.println("Invalid input.");
             }
