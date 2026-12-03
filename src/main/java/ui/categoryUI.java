@@ -9,7 +9,7 @@ public class categoryUI {
         int menuChoice;
 
         do {
-            System.out.println("=".repeat(95));
+            System.out.println("=".repeat(175));
             System.out.println("Item Table Options");
             System.out.println("""
                     1. Read All Categories
@@ -17,7 +17,7 @@ public class categoryUI {
                     3. Update Category
                     4. Delete Category
                     0. Exit Menu""");
-            System.out.println("=".repeat(95));
+            System.out.println("=".repeat(175));
 
             String menuInput = sc.nextLine().trim();
             try {

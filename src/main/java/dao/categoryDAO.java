@@ -34,9 +34,9 @@ public class categoryDAO {
         String sqlQuery = "SELECT category_id, category_name, description FROM category ORDER BY category_id";
         String printFormat = "%-4s %-25s %s%n";
 
-        System.out.println("=".repeat(95));
+        System.out.println("=".repeat(175));
         System.out.printf(printFormat, "ID", "Category Name", "Description");
-        System.out.println("-".repeat(95));
+        System.out.println("-".repeat(175));
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sqlQuery);
              ResultSet rs = ps.executeQuery()) {
@@ -47,7 +47,7 @@ public class categoryDAO {
                         rs.getString("description"));
             }
         }
-        System.out.println("=".repeat(95));
+        System.out.println("=".repeat(175));
     }
 
     // Update

@@ -74,14 +74,14 @@ public class itemDAO {
 
         do {
             System.out.println("Select what part of the table you want to view.");
-            System.out.println("=".repeat(95));
+            System.out.println("=".repeat(175));
             System.out.println("""
                     Options
                     1. View All
                     2. Search by Keyword
                     3. Search by Item Code
                     0. Exit Menu""");
-            System.out.println("=".repeat(95));
+            System.out.println("=".repeat(175));
 
 
             String menuInput = sc.nextLine().trim();
@@ -114,10 +114,10 @@ public class itemDAO {
 
         String printFormat = "%-5s %-9s %-26s %-10s %-9s %-8s %-20s%n";
 
-        System.out.println("=".repeat(95));
+        System.out.println("=".repeat(175));
         System.out.printf(printFormat,
                 "ID", "Code", "Item Name", "Type", "Unit", "Active", "Category");
-        System.out.println("-".repeat(95));
+        System.out.println("-".repeat(175));
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sqlQuery);
              ResultSet rs = ps.executeQuery()){
@@ -132,7 +132,7 @@ public class itemDAO {
                         rs.getString("category_name"));
             }
         }
-        System.out.println("=".repeat(95));
+        System.out.println("=".repeat(175));
     }
 
     // Search by Keyword
@@ -171,10 +171,10 @@ public class itemDAO {
                     return;
                 }
 
-                System.out.println("=".repeat(95));
+                System.out.println("=".repeat(175));
                 System.out.printf(format,
                         "ID", "Code", "Item Name", "Type", "Unit", "Active", "Category");
-                System.out.println("-".repeat(95));
+                System.out.println("-".repeat(175));
 
                 while (rs.next()) {
                     System.out.printf(format,
@@ -186,7 +186,7 @@ public class itemDAO {
                             rs.getBoolean("is_active") ? "Yes" : "No",
                             rs.getString("category_name"));
                 }
-                System.out.println("=".repeat(95));
+                System.out.println("=".repeat(175));
             }
         } catch (SQLException e) {
             System.out.println("Error searching for item: " + e.getMessage());

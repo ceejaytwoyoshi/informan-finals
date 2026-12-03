@@ -10,7 +10,7 @@ public class itemUI {
         int menuChoice;
 
         do {
-            System.out.println("=".repeat(95));
+            System.out.println("=".repeat(175));
             System.out.println("Item Table Options");
             System.out.println("""
                     1. Read Items
@@ -18,7 +18,7 @@ public class itemUI {
                     3. Update Item
                     4. Deactivate Item
                     0. Exit Menu""");
-            System.out.println("=".repeat(95));
+            System.out.println("=".repeat(175));
 
             String menuInput = sc.nextLine().trim();
             try {
