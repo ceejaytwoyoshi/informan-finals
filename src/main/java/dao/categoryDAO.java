@@ -21,6 +21,14 @@ public class categoryDAO {
         System.out.print("Category Description: ");
         description = sc.nextLine().trim();
 
+
+        System.out.println("Save this Category?\n" +
+                "Type Y for YES, or N for NO.");
+        if (!sc.nextLine().trim().equalsIgnoreCase("Y")) {
+            System.out.println("Cancelled.");
+            return;
+        }
+
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sqlQuery)) {
             ps.setString(1, name);
